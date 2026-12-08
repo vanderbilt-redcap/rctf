@@ -168,7 +168,7 @@ Given("I click on the download icon(s) to receive the file(s) for the {string} f
         odm: ["xml"]
     }
 
-    const actual_format = window.exportMappings[format]
+    const actual_format = format.split(' ')[0].toLowerCase()
     const toDownload = downloads[actual_format]
 
     for(let i = 0; i < toDownload.length; i++){
