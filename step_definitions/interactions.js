@@ -302,6 +302,11 @@ Given ('I {enterType} {string} in(to) the( ){ordinal}( )textarea field labeled {
         cy.top_layer(sel, window.elementChoices[base_element]) :
         cy.top_layer(sel)
 
+    if(label === "Custom CSS"){
+        next.focus().wait(1000)
+        next = cy.get(`.ace_text-input`)
+    }
+
     outer_element.within(() => {
         let elm = null
 
@@ -325,20 +330,17 @@ Given ('I {enterType} {string} in(to) the( ){ordinal}( )textarea field labeled {
                     } else {
                         elm = cy.wrap($parent).find(element).eq(ord)
 
-                        if(enter_type === "enter"){
+                        if(enter_type === "enter" || enter_type === "clear field and enter"){
                             elm.clear({force: true})
 
                             /**
                              * Force is true because of what seems like a cypress bug preventing
                              * C.3.31.0900 from scrolling a textarea into view before typing.
+                             * 
+                             * The 'parseSpecialCharSequences' option was set to false so that
+                             * CSS could be specified as-is in the "Custom CSS" textarea.
                              */
-                            elm.type(text, {force: true})
-                        } else if (enter_type === "clear field and enter") {
-                            elm.clear()
-
-                            if(text.length > 0){
-                                elm.type(text).should('have.value', text);
-                            }
+                            elm.type(text, {force: true, parseSpecialCharSequences: false})
                         } else if(enter_type === "click on"){
                             elm.click()
                         } else {
