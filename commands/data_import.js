@@ -130,6 +130,14 @@ Cypress.Commands.add('read_directory', (dir) => {
     })
 })
 
+// Online Designer CSV import dialog IDs, mapped to the import action their hidden upload form posts
+const csvImportDialogs = {
+    ssImportHelpDlg: 'SurveySettings-import',
+    sqsImportHelpDlg: 'SurveyQueueSetup-import',
+    asiImportHelpDlg: 'AutomatedSurveyInvitation-import',
+    fdlImportHelpDlg: 'FormDisplayLogicSetup-import',
+}
+
 Cypress.Commands.add('upload_file', (fileName, fileType = ' ', selector = '', button_label = '', nearest_text = '') => {
     let label_selector = `:has(${selector})`
     let upload_selector = 'input[type=file]'
@@ -191,15 +199,25 @@ Cypress.Commands.add('upload_file', (fileName, fileType = ' ', selector = '', bu
 
         return
     }
-    else if(nearest_text === 'Choose and upload CSV file'){
+    else if(
+        // Special case for D.15.1500: the Online Designer CSV import dialogs
+        // (Survey Settings, Survey Queue, ASIs, Form Display Logic), which share this button label.
+        nearest_text === 'Choose and upload CSV file'
+        && Cypress.$(Object.keys(csvImportDialogs).map(id => `#${id}:visible`).join(',')).length > 0
+    ){
         /**
-         * Special case for the Online Designer "Upload ... (CSV)" dialogs (e.g. Survey Settings).
          * The dialog button builds a hidden upload form via createUploadForm() (opacity 0,
          * pointer-events none) and submits it as soon as a file is selected, so the
          * file input must be targeted directly with {force: true}.
+         * Each dialog's form carries a hidden input named after its import action,
+         * which picks the right form if more than one is on the page.
          */
-        cy.contains('button:visible', nearest_text).click()
-        cy.get('form[enctype="multipart/form-data"] input[type=file][name=files]').last().selectFile(filePath, {force: true})
+        const dialogId = Cypress.$(Object.keys(csvImportDialogs).map(id => `#${id}:visible`).join(',')).attr('id')
+
+        cy.get(`#${dialogId}`).closest('.ui-dialog').contains('button:visible', nearest_text).click()
+        cy.get(`form[enctype="multipart/form-data"]:has(input[name="${csvImportDialogs[dialogId]}"]) input[type=file][name=files]`)
+            .last()
+            .selectFile(filePath, {force: true})
 
         return
     }
