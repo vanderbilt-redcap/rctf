@@ -161,11 +161,11 @@ Given("I click on the download icon(s) to receive the file(s) for the {string} f
     // file types
     const downloads = {
         csv: ["csv"],
-        sps: ["sps", "csv", "bat"],
+        spss: ["sps", "csv", "bat"],
         sas: ["sas", "csv"],
         r: ["r", "csv"],
-        do: ["do", "csv"],
-        odm: ["xml"]
+        stata: ["do", "csv"],
+        cdisc: ["xml"]
     }
 
     const actual_format = format.split(' ')[0].toLowerCase()
