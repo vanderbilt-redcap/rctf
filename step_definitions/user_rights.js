@@ -20,30 +20,6 @@ if(RegExp.escape === undefined){
 
 /**
  * @module UserRights
- * @author Adam De Fouw <aldefouw@medicine.wisc.edu>
- * @param {string} name - the proper name of the user (e.g. Jane Doe)
- * @param {string} username - the username assigned to the user (e.g. jdoe)
- * @description Assigns 'Expiration Date' user right to a given user
- *
- */
-Given("I assign an expired expiration date to user {string} with username of {string}", (proper_name, username) => {
-    cy.assign_expiration_date_to_user(username, proper_name)
-})
-
-/**
- * @module UserRights
- * @author Adam De Fouw <aldefouw@medicine.wisc.edu>
- * @param {string} name - the proper name of the user (e.g. Jane Doe)
- * @param {string} username - the username assigned to the user (e.g. jdoe)
- * @description Removes 'Expiration Date' user right to a given user when provided a valid Project ID.
- *
- */
-Given("I remove the expiration date to user {string} with username of {string}", (proper_name, username) => {
-    cy.remove_expiration_date_from_user(username, proper_name)
-})
-
-/**
- * @module UserRights
  * @author Rushi Patel <rushi.patel@uhnresearch.ca>
  * @param {string} text - name of User Right
  * @description Assign the user right
