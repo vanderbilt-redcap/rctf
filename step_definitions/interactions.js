@@ -302,9 +302,11 @@ Given ('I {enterType} {string} in(to) the( ){ordinal}( )textarea field labeled {
         cy.top_layer(sel, window.elementChoices[base_element]) :
         cy.top_layer(sel)
 
+    let parseSpecialCharSequences = true
     if(label === "Custom CSS"){
         next.focus().wait(1000)
         next = cy.get(`.ace_text-input`)
+        parseSpecialCharSequences = false
     }
 
     outer_element.within(() => {
@@ -341,7 +343,7 @@ Given ('I {enterType} {string} in(to) the( ){ordinal}( )textarea field labeled {
                                  * The 'parseSpecialCharSequences' option was set to false so that
                                  * CSS could be specified as-is in the "Custom CSS" textarea.
                                  */
-                                elm.type(text, {force: true, parseSpecialCharSequences: false})
+                                elm.type(text, {force: true, parseSpecialCharSequences: parseSpecialCharSequences})
                             }
                         } else if(enter_type === "click on"){
                             elm.click()
