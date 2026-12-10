@@ -333,14 +333,16 @@ Given ('I {enterType} {string} in(to) the( ){ordinal}( )textarea field labeled {
                         if(enter_type === "enter" || enter_type === "clear field and enter"){
                             elm.clear({force: true})
 
-                            /**
-                             * Force is true because of what seems like a cypress bug preventing
-                             * C.3.31.0900 from scrolling a textarea into view before typing.
-                             * 
-                             * The 'parseSpecialCharSequences' option was set to false so that
-                             * CSS could be specified as-is in the "Custom CSS" textarea.
-                             */
-                            elm.type(text, {force: true, parseSpecialCharSequences: false})
+                            if(text.length > 0){
+                                /**
+                                 * Force is true because of what seems like a cypress bug preventing
+                                 * C.3.31.0900 from scrolling a textarea into view before typing.
+                                 * 
+                                 * The 'parseSpecialCharSequences' option was set to false so that
+                                 * CSS could be specified as-is in the "Custom CSS" textarea.
+                                 */
+                                elm.type(text, {force: true, parseSpecialCharSequences: false})
+                            }
                         } else if(enter_type === "click on"){
                             elm.click()
                         } else {
