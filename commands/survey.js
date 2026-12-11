@@ -68,3 +68,85 @@ Cypress.Commands.add('open_survey_in_same_tab', (element, same_tab = true, logou
 
     }
 })
+
+/**
+ * @module Misc
+ * @author Mark McEver <mark.mcever@vumc.org>
+ * @param {string} value - The value expected to be in use.
+ * @param {string} setting - The setting we're considering.
+ * @description Verify that a survey page is displayed according to the specified survey setting value.
+ */
+Given("I verify that the survey is displayed according to the {string} value of the {string} setting", (value, setting) => {
+    const actionsBySetting = {
+        'Width of survey on page': (value) => {
+            value = {
+                'Fixed width (default)': '800px',
+                '60% width of page': '60%',
+            }[value]
+
+            expect(Cypress.$('#pagecontainer').css('max-width')).to.equal(value)
+        },
+        'Use enhanced radio buttons and checkboxes?': (value) => {
+            const enhancedExpected = {
+                'Standard radios and checkboxes': false,
+                'Enhanced radios and checkboxes': true,
+            }[value]
+
+            expect(Cypress.$('.enhancedchoice').length > 0).to.equal(enhancedExpected)
+        },
+        'Size of survey text': (value) => {
+            const size = {
+                'Very large': 17,
+                'Large': 14,
+                'Normal': 12,
+            }[value]
+
+            expect(Cypress.$('#surveyinstructions').css('font-size')).to.equal(size + 'px')
+        },
+        'Font of survey text': (value) => {
+            const firstFont = Cypress.$('#pagecontainer').css('font-family').split(',')[0].trim().replace(/^["']|["']$/g, '')
+            expect(firstFont).to.equal(value)
+        },
+        'Survey theme': (value) => {
+            const query = `SELECT theme_bg_page FROM redcap_surveys_themes WHERE theme_name = '${value}'`
+            cy.mysql_query(query).then(hex => {
+                if(hex === ''){
+                    // The theme setting is the default, which doesn't have a DB entry.
+                    hex = '333333'
+                }
+
+                const hexDigits = hex.trim().replace('#', '')
+                const expectedBgColor = `rgb(${parseInt(hexDigits.slice(0, 2), 16)}, ${parseInt(hexDigits.slice(2, 4), 16)}, ${parseInt(hexDigits.slice(4, 6), 16)})`
+                expect(Cypress.$('body').css('background-color')).to.equal(expectedBgColor)
+            })
+        }
+    }
+
+    const action = actionsBySetting[setting]
+    if(!action){
+        throw new Error('This step does not currently support the specified setting: ' + setting)
+    }
+
+    action(value)
+})
+
+/**
+ * @module Misc
+ * @author Mark McEver <mark.mcever@vumc.org>
+ * @description Verifies that the most recently uploaded edoc is the logo displayed on the current page
+ */
+Given("I verify that the logo I just uploaded is displayed", () => {
+    cy.task('findMostRecentFile', {dirPath: rctf.STORAGE_DIRECTORY_LOCATIONS['local storage path']}).then(latestFilePath => {
+        cy.get('img#survey_logo').then($img => {
+            cy.request({
+                url: $img[0].src,
+                encoding: 'binary'
+            }).then(response => {
+                expect(response.status).to.equal(200)
+                cy.readFile(latestFilePath, 'binary').then(fileContent => {
+                    expect(response.body).to.equal(fileContent)
+                })
+            })
+        })
+    })
+})
