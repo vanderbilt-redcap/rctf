@@ -365,7 +365,7 @@ Given('I (should )see (a )table( ){headerOrNot}( row)(s) containing the followin
                 } else if (substringNoCase.test(heading)){
                     columns[heading] = { col: count, match_type: 'sub_no_case', colSpan: colSpan, rowSpan: rowSpan }
                 } else if (reverseMatch.test(label)){
-                    columns[heading] ={ col: count, match_type: 'reverse', colSpan: colSpan, rowSpan: rowSpan }
+                    columns[heading] = { col: count, match_type: 'reverse', colSpan: colSpan, rowSpan: rowSpan }
                 }
             }
         })
