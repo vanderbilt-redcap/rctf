@@ -1442,6 +1442,7 @@ Cypress.Commands.add("getLabeledElement", {prevSubject: 'optional'}, function (s
                     if(
                         current.clientHeight > 500
                         && current.id !== 'copy_checkboxes' // B.6.11.1000
+                        && !current.classList.contains('rc-dialog-tabs') // C.3.24.0205
                     ){
                         /**
                          * We've reached a parent that is large enough that our scope is now too large for a valid match
@@ -1483,8 +1484,11 @@ Cypress.Commands.add("getLabeledElement", {prevSubject: 'optional'}, function (s
                         childSelectors = ['input[type=button]', 'input[type=submit], button']
                     }
                     else if (type === 'textarea'){
-                        //.tox-editor-container is used for TinyMCE in C.3.24.1500
-                        childSelectors = ['.tox-editor-container', 'textarea']
+                        childSelectors = [
+                            '.rc-authoring-workspace-edit', // C.3.24.0205
+                            '.tox-editor-container', // C.3.24.1500
+                            'textarea',
+                        ]
                     }
                     else if (['input', 'field'].includes(type)){
                         childSelectors = ['input']
