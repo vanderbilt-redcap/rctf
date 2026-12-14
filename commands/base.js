@@ -255,6 +255,10 @@ Cypress.Commands.add('get_top_layer', (element = null) => {
 })
 
 const getElementThatShouldDisappearAfterClick = ($el) => {
+    if($el.classList.contains('field-save-btn')){ // B.4.8.0300
+        return Cypress.$('.ui-widget-overlay')[0]
+    }
+
     /**
      * We piggy back off of disappearing element detection to also wait for expected file downloads via fetchLatestDownload() later on.
      */
