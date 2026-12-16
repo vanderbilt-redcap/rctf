@@ -257,7 +257,9 @@ Cypress.Commands.add('get_top_layer', (element = null) => {
 const getElementThatShouldDisappearAfterClick = ($el) => {
     if($el.classList.contains('field-save-btn')){ // B.4.8.0300
         const fieldName = Cypress.$('#field_name').val()
-        return Cypress.$(`#${fieldName}-tr`)[0]
+        return Cypress.$(`#${fieldName}-tr`)[0] // When editing fields
+            ??
+            $el // When adding fields
     }
 
     /**
