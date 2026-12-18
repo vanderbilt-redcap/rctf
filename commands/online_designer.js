@@ -16,7 +16,7 @@ Cypress.Commands.add('add_field', (field_name, type) => {
 Cypress.Commands.add('click_on_design_field_function', (type, field) => {
     let fieldAction = window.fieldAction[type.toLowerCase()]
 
-    cy.get('td[class=frmedit_row]').
+    cy.get('td[class=frmedit_row]:visible').
     contains(field).
     parents('tr').
     find(`img[title="${type}"],a[data-field-action="${fieldAction}"]`).
