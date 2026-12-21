@@ -172,6 +172,11 @@ Given("I click on the {addField} input button below the field named {string}", (
  */
 
 Given("I click on the {editField} image for the field named {string}", (type, field_name) => {
+    /**
+     * We might need to wait for a previous edit dialog to finish saving (e.g. B.4.8.0300)
+     */
+    cy.top_layer('.frmedit')
+
     cy.click_on_design_field_function(type, field_name)
 })
 
