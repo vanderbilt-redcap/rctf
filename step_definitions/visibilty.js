@@ -164,7 +164,10 @@ Given("I should see a downloaded file named {string}", (filenamePattern) => {
  * @description Verifies that the specified fields exists in the Online Designer
  */
 Given("I should see a field named {string}", (text) => {
-    cy.get(`table[role=presentation]:visible tr:visible td:visible:contains(${text})`).contains(text)
+    cy.get(`
+        .frmedit_row .labelrc,
+        .frmedit_row .field-action-link
+    `).contains(text)
 })
 
 /**
