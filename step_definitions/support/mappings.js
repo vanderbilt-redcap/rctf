@@ -35,7 +35,8 @@ window.userRightChecks = {
 window.singleChoiceMappings = {
     'Data Exports' : 'data_export_tool',
     'API' : 'data_access_groups',
-    'Lock/Unlock Records' : 'lock_record'
+    'Lock/Unlock Records' : 'lock_record',
+    'Data Resolution Workflow' : 'data_quality_resolution'
 }
 
 //These apply to REDCap v12+
