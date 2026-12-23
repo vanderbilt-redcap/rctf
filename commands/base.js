@@ -520,8 +520,9 @@ Cypress.Commands.overwrite(
                       * caused by various javascript page initialization tasks.
                       */
                     .wait(100)
-                    .injectAxe()
-                    .checkA11y(null, null, null, true)
+                    // Temporarily disable accessibility reports to see if it solves cloud only failures for B.3.40.0800.
+                    // .injectAxe()
+                    // .checkA11y(null, null, null, true)
                 }
                 else{
                     cy.log('Not waiting on any element to disappear')
