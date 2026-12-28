@@ -156,7 +156,8 @@ Given("I drag on the instrument named {string} to position {int}", (instrument, 
  * @description Clicks on one of the add field options below a specified field name
  */
 Given("I click on the {addField} input button below the field named {string}", (type, target) => {
-    cy.get('tbody[class=formtbody]').children('tr:contains(' + target +')').contains(target)
+    const selector = 'tbody[class=formtbody]'
+    cy.top_layer(selector).get(selector).children('tr:contains(' + target +')').contains(target)
         .parents('tr').next('tr:has(input[value="' + type + '"])').first().within(() => {
         cy.get('input[value="' + type + '"]').click()
     })
@@ -171,6 +172,11 @@ Given("I click on the {addField} input button below the field named {string}", (
  */
 
 Given("I click on the {editField} image for the field named {string}", (type, field_name) => {
+    /**
+     * We might need to wait for a previous edit dialog to finish saving (e.g. B.4.8.0300)
+     */
+    cy.top_layer('.frmedit')
+
     cy.click_on_design_field_function(type, field_name)
 })
 

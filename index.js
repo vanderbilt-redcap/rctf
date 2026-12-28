@@ -132,6 +132,7 @@ Object.assign(rctf, {
 
         return [
             `input[placeholder=${escapedText}]:visible`,
+            `textarea[placeholder=${escapedText}]:visible`,
             // We don't specify ':visible' here like the others so that unselected select options are matched (e.g. C.3.30.0700.)
             `:contains(${containsText})`,
             `[title*=${escapedText}]:visible`,

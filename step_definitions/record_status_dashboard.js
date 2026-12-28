@@ -36,17 +36,3 @@ Given("I locate the bubble for the {string} instrument on event {string} for rec
 Given(/I select record ID "(.*)" from arm name "(.*)" on the (Add|View) \/ Edit record page$/, (record_id, arm_name, add_or_view) => {
     throw new Error(`This step was removed because it was brittle.  It should be replaced with more generic steps like 'I select "Arm 2" on the dropdown field labeled "Arm 1"' and 'I select "1" on the dropdown field labeled "select record"'`)
 })
-
-
-/**
- * @module RecordStatusDashboard
- * @author Adam De Fouw <aldefouw@medicine.wisc.edu>
- * @param {string} event - name of the event displayed on the Record Home Page
- * @description Activates a pop-up confirming that user wants to delete all data on a specific even within a record
- */
-Given("I click the X to delete all data related to the event named {string}", (event) => {
-    cy.table_cell_by_column_and_row_label(event, "Delete all data on event").then(($td) => {
-        cy.wrap($td).find('a:visible:first').click()
-        cy.get('.ui-dialog').should('contain.text', 'DELETE ALL DATA ON THIS EVENT INSTANCE')
-    })
-})

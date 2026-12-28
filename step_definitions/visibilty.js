@@ -164,7 +164,10 @@ Given("I should see a downloaded file named {string}", (filenamePattern) => {
  * @description Verifies that the specified fields exists in the Online Designer
  */
 Given("I should see a field named {string}", (text) => {
-    cy.get(`table[role=presentation]:visible tr:visible td:visible:contains(${text})`).contains(text)
+    cy.get(`
+        .frmedit_row .labelrc,
+        .frmedit_row .field-action-link
+    `).contains(text)
 })
 
 /**
@@ -365,7 +368,7 @@ Given('I (should )see (a )table( ){headerOrNot}( row)(s) containing the followin
                 } else if (substringNoCase.test(heading)){
                     columns[heading] = { col: count, match_type: 'sub_no_case', colSpan: colSpan, rowSpan: rowSpan }
                 } else if (reverseMatch.test(label)){
-                    columns[heading] ={ col: count, match_type: 'reverse', colSpan: colSpan, rowSpan: rowSpan }
+                    columns[heading] = { col: count, match_type: 'reverse', colSpan: colSpan, rowSpan: rowSpan }
                 }
             }
         })
